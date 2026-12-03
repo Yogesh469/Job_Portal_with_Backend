@@ -47,7 +47,7 @@ const Profile = () => {
         const fetchApplications = async () => {
             try {
                 const res = await axios.get(
-                    `http://localhost:3000/api4/myapplications/${user._id}`
+                    `https://job-portal-with-backend.vercel.app/api4/myapplications/${user._id}`
                 );
 
                 if (res.data.success) {
@@ -181,7 +181,7 @@ const Profile = () => {
                                 console.log("Logged in user:", user);
                                 console.log("User ID:", user?._id);
                                 const res = await axios.put(
-                                    `http://localhost:3000/api3/updateprofile/${user._id}`,
+                                    `https://job-portal-with-backend.vercel.app/api3/updateprofile/${user._id}`,
                                     {
                                         ...values,
                                         skills: values.skills

@@ -113,7 +113,7 @@ const AddCompany = () => {
                         onSubmit={async(values) => {
                             if (isEditMode) {
                                try {
-                                  const res =await axios.put(`http://localhost:3000/api2/update/${id}` ,values)
+                                  const res =await axios.put(`https://job-portal-with-backend.vercel.app/api2/update/${id}` ,values)
                                   console.log(res.data)
                                 
                                } catch (error) {
@@ -124,7 +124,7 @@ const AddCompany = () => {
                             }
                             else {
                                 try {
-                                    const res = await axios.post("http://localhost:3000/api2/create" ,values)
+                                    const res = await axios.post("https://job-portal-with-backend.vercel.app/api2/create" ,values)
                                     console.log(res.data.Company)
                                     
                                 } catch (error) {

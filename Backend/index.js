@@ -1,3 +1,4 @@
+
 import express from "express"
 import connectDb from "./config/db.js"
 import dotenv from "dotenv"
@@ -6,23 +7,35 @@ import cors from "cors"
 import comproute from "./routes/companyRoutes.js"
 import regroute from "./routes/RegsiterRoute.js"
 import appRoute from "./routes/applicationRoutes.js"
+import cookieParser from "cookie-parser"
 
+dotenv.config()
 
- dotenv.config()
- const app = express()
+const app = express()
 
-const port = 3000
-
-connectDb()
-
-
-// app.use(express.json())
 app.use(express.json({ limit: "5mb" }))
+app.use(cookieParser())
 
 app.use(cors({
-    origin: "http://localhost:5173"
+    origin: [
+        "http://localhost:5173",
+        "https://job-portal-with-backend.vercel.app"
+    ],
+    credentials: true
 }))
 
+// Database connection
+app.use(async (req, res, next) => {
+    try {
+        await connectDb()
+        next()
+    } catch (error) {
+        console.error("Database connection failed:", error)
+        return res.status(500).json({
+            message: "Database connection failed"
+        })
+    }
+})
 
 app.get("/", (req, res) => {
     res.send("Hello this is the backend")
@@ -32,21 +45,12 @@ app.get("/", (req, res) => {
 app.post("/create", (req, res) => {
     console.log(req.body)
     res.send("The user created sucessfully")
-
-
-
 })
 
-app.use("/api" ,route)
-app.use("/api2",comproute)
-app.use("/api3",regroute)
-app.use("/api4" ,appRoute)
+app.use("/api", route)
+app.use("/api2", comproute)
+app.use("/api3", regroute)
+app.use("/api4", appRoute)
 
-
-
-
-
-app.listen(port, () => {
-    console.log(`The server is runing on : http://localhost:${port}`)
-})
-
+// Export app for Vercel
+export default app

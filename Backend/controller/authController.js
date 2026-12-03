@@ -1,5 +1,6 @@
 import RegUser from "../model/RegUser.js"
 import bcrypt from "bcryptjs"
+import generateToken from "../utils/generateToken.js";
 export const registerUser = async (req, res) => {
     try {
         const { name, email, password } = req.body;
@@ -80,6 +81,8 @@ export const registerUser = async (req, res) => {
 export const loginUser = async (req, res) => {
     try {
         const { email, password } = req.body;
+        console.log(email);
+
 
         if (!email || !password) {
             return res.status(400).json({
@@ -90,6 +93,8 @@ export const loginUser = async (req, res) => {
         const user = await RegUser.findOne({
             email: email.trim().toLowerCase()
         });
+        console.log(user);
+
 
         if (!user) {
             return res.status(404).json({
@@ -101,12 +106,20 @@ export const loginUser = async (req, res) => {
             password,
             user.password
         );
-
+        console.log(isMatch)
         if (!isMatch) {
             return res.status(401).json({
                 message: "Invalid email or password"
             });
         }
+        const token = generateToken(user._id, "7d");
+        console.log(token);
+        res.cookie("token", token, {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "strict",
+            maxAge: 7 * 24 * 60 * 60 * 1000
+        });
 
         res.status(200).json({
             message: "Login successful",
@@ -131,7 +144,28 @@ export const loginUser = async (req, res) => {
         });
     }
 };
+export const Logout = (req, res) => {
+    try {
+        res.clearCookie("token", {
+            httpOnly: true,
+            secure: process.env.NODE_ENV === "production",
+            sameSite: "strict",
+        });
 
+        return res.status(200).json({
+            success: true,
+            message: "Logout successful"
+        });
+
+    } catch (error) {
+        console.log(error);
+
+        return res.status(500).json({
+            success: false,
+            message: "Internal server error"
+        });
+    }
+};
 
 
 export const updateProfile = async (req, res) => {

@@ -136,7 +136,7 @@ const CompanyDetail = () => {
                                                                 const confirmDelete = window.confirm("Are you sure to delete the Company")
 
                                                                 if (confirmDelete) {
-                                                                    const res = await axios.delete(`http://localhost:3000/api2/delete/${company._id}`)
+                                                                    const res = await axios.delete(`https://job-portal-with-backend.vercel.app/api2/delete/${company._id}`)
                                                                     setcompanies((prevdata)=> prevdata.filter((item)=>item._id !== company._id))
 
                                                                 }

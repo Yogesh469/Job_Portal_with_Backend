@@ -33,7 +33,7 @@ const {data:app ,setdata:setapp} =fetchapplication("http://localhost:3000/api4/a
 
         try {
             const res = await axios.delete(
-                `http://localhost:3000/api/delete/${id}`
+                `https://job-portal-with-backend.vercel.app/api/delete/${id}`
             );
 
             console.log(res.data);
