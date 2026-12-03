@@ -5,7 +5,7 @@ import userfetch from "../hooks/userfetch";
 
 const Home = () => {
     const nav = useNavigate();
-   const {data}  =userfetch("https://job-portal-with-backend.vercel.app/api/user")
+   const {data}  =userfetch("/api/user")
 
     const [jobs, setjobs] = useState("");
     const [location, setlocation] = useState("");

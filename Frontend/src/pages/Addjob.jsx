@@ -10,7 +10,7 @@ const AddJob = () => {
     const { id } = useParams()
     console.log(id)
     const isEditmode = Boolean(id)
-    const {data:data}=userfetch("https://job-portal-with-backend.vercel.app/api/user")
+    const {data:data}=userfetch("/api/user")
     
     const nav = useNavigate()
     
@@ -90,7 +90,7 @@ const AddJob = () => {
 
                         if (isEditmode) {
                             try {
-                                const res = await axios.put(`https://job-portal-with-backend.vercel.app/api/update/${id}` ,values)
+                                const res = await axios.put(`/api/update/${id}` ,values)
                                 console.log(res.data)
                                 
                             } catch (error) {
@@ -101,7 +101,7 @@ const AddJob = () => {
                         }
 
                         else {
-                            const res = await axios.post("https://job-portal-with-backend.vercel.app/api/create", values)
+                            const res = await axios.post("/api/create", values)
 
                             console.log(res.data.user)
 

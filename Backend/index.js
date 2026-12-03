@@ -69,3 +69,10 @@ app.use("/api4", appRoute)
 
 // Export app for Vercel
 export default app
+
+if (!process.env.VERCEL) {
+    const port = process.env.PORT || 3000
+    app.listen(port, () => {
+        console.log(`Server running on http://localhost:${port}`)
+    })
+}

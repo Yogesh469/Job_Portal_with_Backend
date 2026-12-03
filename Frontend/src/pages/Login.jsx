@@ -23,7 +23,7 @@ const Login = () => {
     // Normal user login
     try {
       const res = await axios.post(
-        "https://job-portal-with-backend.vercel.app/api3/loginuser",
+        "/api3/loginuser",
         {
           email,
           password,

@@ -69,7 +69,7 @@ const Application = () => {
                     onSubmit={async (values, { setSubmitting }) => {
                         try {
                             const res = await axios.put(
-                                `https://job-portal-with-backend.vercel.app/api3/updateprofile/${loggedInUser._id}`,
+                                `/api3/updateprofile/${loggedInUser._id}`,
                                 {
                                     ...values,
                                     skills: values.skills
@@ -83,7 +83,7 @@ const Application = () => {
 
 
                             const applicationRes = await axios.post(
-                                "https://job-portal-with-backend.vercel.app/api4/application",
+                                "/api4/application",
                                 {
                                     applicant: loggedInUser._id,
                                     job: id

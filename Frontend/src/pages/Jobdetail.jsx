@@ -8,7 +8,7 @@ const Jobs = () => {
     const [location, setLocation] = useState("");
     const [jobType, setJobType] = useState("All");
 
-    const { data:jobs} =userfetch("https://job-portal-with-backend.vercel.app/api/user")
+    const { data:jobs} =userfetch("/api/user")
     console.log(jobs)
 
     const filteredJobs = jobs.filter((job) => {

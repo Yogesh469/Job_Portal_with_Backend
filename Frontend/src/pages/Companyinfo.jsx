@@ -11,7 +11,7 @@ const Companyinfo = () => {
   const { id } = useParams();
   const nav = useNavigate();
 
-  const {data:companies} = fetchCompany("https://job-portal-with-backend.vercel.app/api2/allcompany")
+  const {data:companies} = fetchCompany("/api2/allcompany")
 
   const company = companies.find((item) => item._id === id);
 

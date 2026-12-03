@@ -9,7 +9,7 @@ import fetchCompany from "../hooks/companyfetch.js";
 const AddCompany = () => {
     const { id } = useParams()
     const isEditMode = Boolean(id)
-    const {data:data} = fetchCompany("https://job-portal-with-backend.vercel.app/api2/allcompany")
+    const {data:data} = fetchCompany("/api2/allcompany")
 
     console.log(data)
 
@@ -113,7 +113,7 @@ const AddCompany = () => {
                         onSubmit={async(values) => {
                             if (isEditMode) {
                                try {
-                                  const res =await axios.put(`https://job-portal-with-backend.vercel.app/api2/update/${id}` ,values)
+                                  const res =await axios.put(`/api2/update/${id}` ,values)
                                   console.log(res.data)
                                 
                                } catch (error) {
@@ -124,7 +124,7 @@ const AddCompany = () => {
                             }
                             else {
                                 try {
-                                    const res = await axios.post("https://job-portal-with-backend.vercel.app/api2/create" ,values)
+                                    const res = await axios.post("/api2/create" ,values)
                                     console.log(res.data.Company)
                                     
                                 } catch (error) {

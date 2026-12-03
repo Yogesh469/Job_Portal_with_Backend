@@ -7,8 +7,8 @@ const userfetch = (url) => {
     const fetchdata = async () => {
         try {
             const res = await axios.get(url)
-            console.log(res.data.user)
-            setdata(res.data.user)
+            const users = Array.isArray(res.data?.user) ? res.data.user : []
+            setdata(users)
 
 
         } catch (error) {

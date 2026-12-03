@@ -19,7 +19,7 @@ const Register = () => {
 
     try {
       const res = await axios.post(
-        "https://job-portal-with-backend.vercel.app/api3/reguser",
+        "/api3/reguser",
         {
           name,
           email,

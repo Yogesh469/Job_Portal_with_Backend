@@ -4,7 +4,7 @@ import axios from "axios"
 
 const Applicationdata = () => {
     const { data: fetchapplications, setdata } = fetchapplication(
-        "https://job-portal-with-backend.vercel.app/api4/applications"
+        "/api4/applications"
     );
 
     console.log("Fetched applications:", fetchapplications);
@@ -15,7 +15,7 @@ const Applicationdata = () => {
     const changestatus = async (id, status) => {
         try {
             const res = await axios.put(
-                `https://job-portal-with-backend.vercel.app/api4/updatestatus/${id}`,
+                `/api4/updatestatus/${id}`,
                 { status }
             );
 

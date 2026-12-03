@@ -9,8 +9,8 @@ const fetchapplication = (url) => {
     const appdata = async () => {
         try {
             const res = await axios.get(url)
-            console.log(res.data.applications)
-            setdata(res.data.applications)
+            const apps = Array.isArray(res.data?.applications) ? res.data.applications : []
+            setdata(apps)
 
         } catch (error) {
             console.log(`Error :${error}`)

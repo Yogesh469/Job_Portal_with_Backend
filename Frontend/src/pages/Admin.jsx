@@ -14,12 +14,12 @@ import fetchapplication from "../hooks/fetchapplication.js";
 
 const Admin = () => {
 
-const {data:app ,setdata:setapp} =fetchapplication("https://job-portal-with-backend.vercel.app/api4/applications")
+const {data:app ,setdata:setapp} =fetchapplication("/api4/applications")
 
 
 
 
-    const { data: jobdata, setdata: setjobdata } = userfetch("https://job-portal-with-backend.vercel.app/api/user")
+    const { data: jobdata, setdata: setjobdata } = userfetch("/api/user")
 
 
 
@@ -33,7 +33,7 @@ const {data:app ,setdata:setapp} =fetchapplication("https://job-portal-with-back
 
         try {
             const res = await axios.delete(
-                `https://job-portal-with-backend.vercel.app/api/delete/${id}`
+                `/api/delete/${id}`
             );
 
             console.log(res.data);

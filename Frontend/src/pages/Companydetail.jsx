@@ -13,7 +13,7 @@ const CompanyDetail = () => {
     
 
     
-    const  {data:companies ,setdata:setcompanies} = fetchcompanydata("https://job-portal-with-backend.vercel.app/api2/allcompany")
+    const  {data:companies ,setdata:setcompanies} = fetchcompanydata("/api2/allcompany")
 
 
 
@@ -136,7 +136,7 @@ const CompanyDetail = () => {
                                                                 const confirmDelete = window.confirm("Are you sure to delete the Company")
 
                                                                 if (confirmDelete) {
-                                                                    const res = await axios.delete(`https://job-portal-with-backend.vercel.app/api2/delete/${company._id}`)
+                                                                    const res = await axios.delete(`/api2/delete/${company._id}`)
                                                                     setcompanies((prevdata)=> prevdata.filter((item)=>item._id !== company._id))
 
                                                                 }

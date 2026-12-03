@@ -7,8 +7,8 @@ const fetchCompany=(URL)=>{
     const fetchcompanydata=async()=>{
         try {
             const res =await axios.get(URL)
-             console.log(res.data.Company)
-             setdata(res.data.Company)
+             const companies = Array.isArray(res.data?.Company) ? res.data.Company : []
+             setdata(companies)
             
         } catch (error) {
             console.log(error)
