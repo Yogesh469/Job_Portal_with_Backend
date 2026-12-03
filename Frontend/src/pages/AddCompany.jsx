@@ -9,7 +9,7 @@ import fetchCompany from "../hooks/companyfetch.js";
 const AddCompany = () => {
     const { id } = useParams()
     const isEditMode = Boolean(id)
-    const {data:data} = fetchCompany("http://localhost:3000/api2/allcompany")
+    const {data:data} = fetchCompany("https://job-portal-with-backend.vercel.app/api2/allcompany")
 
     console.log(data)
 
