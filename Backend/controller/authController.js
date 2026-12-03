@@ -114,10 +114,11 @@ export const loginUser = async (req, res) => {
         }
         const token = generateToken(user._id, "7d");
         console.log(token);
+        const isProd = process.env.NODE_ENV === "production" || Boolean(process.env.VERCEL);
         res.cookie("token", token, {
             httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "strict",
+            secure: isProd,
+            sameSite: isProd ? "none" : "lax",
             maxAge: 7 * 24 * 60 * 60 * 1000
         });
 
@@ -146,10 +147,11 @@ export const loginUser = async (req, res) => {
 };
 export const Logout = (req, res) => {
     try {
+        const isProd = process.env.NODE_ENV === "production" || Boolean(process.env.VERCEL);
         res.clearCookie("token", {
             httpOnly: true,
-            secure: process.env.NODE_ENV === "production",
-            sameSite: "strict",
+            secure: isProd,
+            sameSite: isProd ? "none" : "lax",
         });
 
         return res.status(200).json({

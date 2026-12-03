@@ -9,7 +9,7 @@ const JobDetail2 = () => {
     const { id } = useParams();
     const nav = useNavigate();
 
-    const { data: data } = userfetch("http://localhost:3000/api/user")
+    const { data: data } = userfetch("https://job-portal-with-backend.vercel.app/api/user")
 
     const job = data.find((item) => (item._id) === id);
 

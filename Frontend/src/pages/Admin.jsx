@@ -14,12 +14,12 @@ import fetchapplication from "../hooks/fetchapplication.js";
 
 const Admin = () => {
 
-const {data:app ,setdata:setapp} =fetchapplication("http://localhost:3000/api4/applications")
+const {data:app ,setdata:setapp} =fetchapplication("https://job-portal-with-backend.vercel.app/api4/applications")
 
 
 
 
-    const { data: jobdata, setdata: setjobdata } = userfetch("http://localhost:3000/api/user")
+    const { data: jobdata, setdata: setjobdata } = userfetch("https://job-portal-with-backend.vercel.app/api/user")
 
 
 

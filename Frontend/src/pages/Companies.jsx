@@ -5,7 +5,7 @@ import fetchcompanydata from "../hooks/companyfetch.js";
 
 
 const Companies = () => {
-  const {data:companies} = fetchcompanydata("http://localhost:3000/api2/allcompany")
+  const {data:companies} = fetchcompanydata("https://job-portal-with-backend.vercel.app/api2/allcompany")
 
   console.log(companies)
 

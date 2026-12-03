@@ -13,7 +13,7 @@ const CompanyDetail = () => {
     
 
     
-    const  {data:companies ,setdata:setcompanies} = fetchcompanydata("http://localhost:3000/api2/allcompany")
+    const  {data:companies ,setdata:setcompanies} = fetchcompanydata("https://job-portal-with-backend.vercel.app/api2/allcompany")
 
 
 

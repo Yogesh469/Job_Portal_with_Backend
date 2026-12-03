@@ -16,11 +16,26 @@ const app = express()
 app.use(express.json({ limit: "5mb" }))
 app.use(cookieParser())
 
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://job-portal-with-backend.vercel.app",
+    process.env.FRONTEND_URL
+]
+    .filter(Boolean)
+    .map((origin) => origin.replace(/\/$/, ""))
+
 app.use(cors({
-    origin: [
-        "http://localhost:5173",
-        "https://job-portal-with-backend.vercel.app"
-    ],
+    origin: (origin, callback) => {
+        if (
+            !origin ||
+            allowedOrigins.includes(origin) ||
+            (origin.startsWith("https://") && origin.endsWith(".vercel.app"))
+        ) {
+            callback(null, true)
+        } else {
+            callback(null, false)
+        }
+    },
     credentials: true
 }))
 
