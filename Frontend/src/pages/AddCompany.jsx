@@ -115,9 +115,10 @@ const AddCompany = () => {
                                try {
                                   const res =await axios.put(`/api2/update/${id}` ,values)
                                   console.log(res.data)
-                                
+                                  nav("/companies-details")
                                } catch (error) {
                                  console.log(`error:${error}`)
+                                 alert(error.response?.data?.message || "Failed to update company")
                                }
 
 
@@ -126,20 +127,15 @@ const AddCompany = () => {
                                 try {
                                     const res = await axios.post("/api2/create" ,values)
                                     console.log(res.data.Company)
-                                    
+                                    nav("/companies-details")
                                 } catch (error) {
                                     console.log(error)
-                                    
+                                    alert(error.response?.data?.message || "Failed to add company")
                                 }
 
 
 
                             }
-
-
-
-
-                            nav("/companies-details")
                         }}
                     >
                         {({ errors, touched, values, setFieldValue }) => (

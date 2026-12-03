@@ -39,7 +39,7 @@ const Companyschema = new mongoose.Schema({
 
     foundedYear:{
         type:String,
-        required:true
+        required:false
 
     },
 
@@ -55,16 +55,16 @@ const Companyschema = new mongoose.Schema({
 
     workCulture:{
         type:String,
-        required:true
+        required:false
     },
 
     benefits:{
         type:String,
-        required:true
+        required:false
     },
     linkedIn:{
         type:String,
-        required:true
+        required:false
     }
 
 

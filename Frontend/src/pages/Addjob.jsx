@@ -92,26 +92,28 @@ const AddJob = () => {
                             try {
                                 const res = await axios.put(`/api/update/${id}` ,values)
                                 console.log(res.data)
-                                
+                                nav("/admin-login")
                             } catch (error) {
                                 console.log(error)
-                                
+                                alert(error.response?.data?.message || "Failed to update job")
                             }
 
                         }
 
                         else {
-                            const res = await axios.post("/api/create", values)
+                            try {
+                                const res = await axios.post("/api/create", values)
 
-                            console.log(res.data.user)
+                                console.log(res.data.user)
 
-                            alert("The Job added Sucessfully ")
+                                alert("The Job added Sucessfully ")
+                                nav("/admin-login")
+                            } catch (error) {
+                                console.log(error)
+                                alert(error.response?.data?.message || "Failed to add job")
+                            }
 
                         }
-
-
-
-                        nav("/admin-login")
 
 
 

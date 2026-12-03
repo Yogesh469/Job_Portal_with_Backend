@@ -47,7 +47,8 @@ app.use(async (req, res, next) => {
     } catch (error) {
         console.error("Database connection failed:", error)
         return res.status(500).json({
-            message: "Database connection failed"
+            message: "Database connection failed",
+            error: error.message
         })
     }
 })
